@@ -1,0 +1,11 @@
+import { Response } from 'express';
+export declare const listTransactions: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getTransactionById: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const createDeposit: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const createWithdrawal: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const approveTransaction: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const rejectTransaction: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const editPendingTransaction: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const reverseTransaction: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const listPendingApprovals: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;
+export declare const getPartnerLedger: (req: import("express").Request, res: Response, next: import("express").NextFunction) => void;

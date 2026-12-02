@@ -1,0 +1,54 @@
+import mongoose, { Document } from 'mongoose';
+export declare const TRANSACTION_TYPES: readonly ["Deposit", "Withdrawal", "Capital Contribution", "Capital Withdrawal", "Partner Loan", "Loan Repayment", "Expense Reimbursement", "Profit Allocation", "Loss Allocation", "Bank Transfer", "Cash Deposit", "Cash Withdrawal", "Adjustment", "Reversal"];
+export type TransactionType = (typeof TRANSACTION_TYPES)[number];
+export declare const DEPOSIT_CATEGORIES: readonly ["Initial Capital", "Additional Capital", "Partner Loan", "Temporary Funds", "Other Approved Deposits"];
+export type DepositCategory = (typeof DEPOSIT_CATEGORIES)[number];
+export declare const WITHDRAWAL_CATEGORIES: readonly ["Personal Drawing", "Capital Withdrawal", "Loan Repayment", "Expense Reimbursement", "Other Approved Withdrawal"];
+export type WithdrawalCategory = (typeof WITHDRAWAL_CATEGORIES)[number];
+export declare const PAYMENT_METHODS: readonly ["Cash", "Bank", "UPI", "Other"];
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+export declare const APPROVAL_STATUSES: readonly ["pending", "approved", "rejected", "reversed"];
+export type ApprovalStatus = (typeof APPROVAL_STATUSES)[number];
+export interface ITransaction extends Document {
+    _id: mongoose.Types.ObjectId;
+    transactionNumber: string;
+    idempotencyKey?: string;
+    direction: 'inflow' | 'outflow' | 'transfer' | 'allocation';
+    type: TransactionType;
+    category?: string;
+    partnerId?: mongoose.Types.ObjectId;
+    amountPaise: number;
+    transactionDate: Date;
+    financialYear: string;
+    paymentMethod: PaymentMethod;
+    bankAccountId?: mongoose.Types.ObjectId;
+    cashAccountId?: mongoose.Types.ObjectId;
+    targetBankAccountId?: mongoose.Types.ObjectId;
+    targetCashAccountId?: mongoose.Types.ObjectId;
+    referenceNumber?: string;
+    description: string;
+    notes?: string;
+    attachmentDocumentId?: mongoose.Types.ObjectId;
+    approvalStatus: ApprovalStatus;
+    requiresApproval: boolean;
+    journalEntryId?: mongoose.Types.ObjectId;
+    profitAllocationId?: mongoose.Types.ObjectId;
+    reconciled: boolean;
+    reconciledAt?: Date;
+    createdBy: mongoose.Types.ObjectId;
+    approvedBy?: mongoose.Types.ObjectId;
+    approvedAt?: Date;
+    rejectedBy?: mongoose.Types.ObjectId;
+    rejectedAt?: Date;
+    rejectionReason?: string;
+    reversesTransactionId?: mongoose.Types.ObjectId;
+    reversedByTransactionId?: mongoose.Types.ObjectId;
+    reversalReason?: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+export declare const Transaction: mongoose.Model<ITransaction, {}, {}, {}, mongoose.Document<unknown, {}, ITransaction, {}, {}> & ITransaction & Required<{
+    _id: mongoose.Types.ObjectId;
+}> & {
+    __v: number;
+}, any>;

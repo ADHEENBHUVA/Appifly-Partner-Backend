@@ -1,0 +1,52 @@
+import mongoose, { Document } from 'mongoose';
+export declare const CLIENT_PAYMENT_METHODS: readonly ["Cash", "Bank Transfer", "UPI", "Cheque", "Other"];
+export type ClientPaymentMethod = (typeof CLIENT_PAYMENT_METHODS)[number];
+export declare const CLIENT_PAYMENT_CATEGORIES: readonly ["Advance", "Partial", "Final"];
+export type ClientPaymentCategory = (typeof CLIENT_PAYMENT_CATEGORIES)[number];
+export declare const CLIENT_PAYMENT_STATUSES: readonly ["pending_clearance", "approved", "rejected", "reversed"];
+export type ClientPaymentStatus = (typeof CLIENT_PAYMENT_STATUSES)[number];
+export interface IClientPayment extends Document {
+    _id: mongoose.Types.ObjectId;
+    receiptNumber: string;
+    idempotencyKey?: string;
+    clientId?: mongoose.Types.ObjectId;
+    clientName: string;
+    companyName?: string;
+    projectId?: mongoose.Types.ObjectId;
+    invoiceId?: mongoose.Types.ObjectId;
+    paymentDate: Date;
+    financialYear: string;
+    amountPaise: number;
+    refundedAmountPaise: number;
+    allocatedAmountPaise: number;
+    unallocatedAdvancePaise: number;
+    isAdvance: boolean;
+    paymentMethod: ClientPaymentMethod;
+    bankAccountId?: mongoose.Types.ObjectId;
+    cashAccountId?: mongoose.Types.ObjectId;
+    referenceNumber?: string;
+    chequeNumber?: string;
+    chequeDate?: Date;
+    clearedAt?: Date;
+    category: ClientPaymentCategory;
+    invoiceReference?: string;
+    gstDetails?: string;
+    description: string;
+    notes?: string;
+    attachmentDocumentId?: mongoose.Types.ObjectId;
+    status: ClientPaymentStatus;
+    journalEntryId?: mongoose.Types.ObjectId;
+    createdBy: mongoose.Types.ObjectId;
+    approvedBy?: mongoose.Types.ObjectId;
+    approvedAt?: Date;
+    reversedBy?: mongoose.Types.ObjectId;
+    reversedAt?: Date;
+    reversalReason?: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+export declare const ClientPayment: mongoose.Model<IClientPayment, {}, {}, {}, mongoose.Document<unknown, {}, IClientPayment, {}, {}> & IClientPayment & Required<{
+    _id: mongoose.Types.ObjectId;
+}> & {
+    __v: number;
+}, any>;

@@ -1,0 +1,26 @@
+export declare const env: {
+    NODE_ENV: "development" | "test" | "production";
+    PORT: number;
+    MONGODB_URI: string;
+    JWT_ACCESS_SECRET: string;
+    JWT_REFRESH_SECRET: string;
+    JWT_ACCESS_EXPIRES_IN: string;
+    JWT_REFRESH_EXPIRES_IN: string;
+    CORS_ORIGIN: string;
+    FILE_SIGNING_SECRET: string;
+    STORAGE_PROVIDER: "local" | "s3" | "cloudinary";
+    SMTP_FROM: string;
+    BACKUP_DIR: string;
+    BACKUP_CRON: string;
+    AWS_REGION?: string | undefined;
+    AWS_ACCESS_KEY_ID?: string | undefined;
+    AWS_SECRET_ACCESS_KEY?: string | undefined;
+    AWS_S3_BUCKET?: string | undefined;
+    CLOUDINARY_CLOUD_NAME?: string | undefined;
+    CLOUDINARY_API_KEY?: string | undefined;
+    CLOUDINARY_API_SECRET?: string | undefined;
+    SMTP_HOST?: string | undefined;
+    SMTP_PORT?: number | undefined;
+    SMTP_USER?: string | undefined;
+    SMTP_PASS?: string | undefined;
+};
